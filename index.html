@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Odet 🎂❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#d95783;--dark:#87364f;--text:#754b59}
+body{
+  font-family:Georgia,serif;color:var(--text);
+  background:linear-gradient(135deg,#fff8fa,#ffe8f0,#fff5f8);
+  overflow-x:hidden;min-height:100vh
+}
+button{font-family:inherit}
+.page{display:none;min-height:100vh;padding-bottom:90px;animation:fade .5s ease}
+.page.active{display:block}
+.hero{
+  min-height:100vh;padding:65px 8%;display:flex;
+  align-items:center;justify-content:center;gap:45px;flex-wrap:wrap
+}
+.hero-text{flex:1 1 310px;max-width:510px}
+.tag{
+  display:inline-block;padding:8px 16px;background:#ffe0e9;
+  color:var(--pink);border-radius:30px;font:12px Arial;
+  letter-spacing:1px;margin-bottom:22px
+}
+h1{font-size:clamp(38px,6vw,65px);color:var(--dark);line-height:1.15;margin-bottom:22px}
+p{line-height:1.9}
+.hero-text p{font:16px/1.9 Arial;margin-bottom:25px}
+.main-button{
+  border:0;border-radius:35px;
+  background:linear-gradient(120deg,#e66b93,#bd416d);
+  color:white;padding:15px 23px;cursor:pointer;
+  font:15px Arial;box-shadow:0 8px 20px #d9578333;
+  transition:.3s
+}
+.main-button:hover{transform:translateY(-3px)}
+.photo-area{flex:1 1 280px;max-width:390px}
+.photo-frame{
+  padding:13px 13px 25px;background:white;border-radius:5px;
+  box-shadow:0 18px 50px #b74c702b;transform:rotate(2deg)
+}
+.couple-photo{
+  display:block;width:100%;height:370px;object-fit:cover;
+  border-radius:3px;background:#ffe0e9
+}
+.photo-caption{text-align:center;color:var(--pink);font-size:20px;font-style:italic;padding-top:17px}
+section{padding:65px 8%}
+.section-heading{text-align:center;margin-bottom:35px}
+.section-heading h2{font-size:clamp(29px,4vw,42px);color:var(--dark);margin:12px 0}
+.section-heading p{font:14px/1.8 Arial}
+.letter-section{background:#fffafb}
+.letter{
+  max-width:800px;margin:auto;background:linear-gradient(145deg,#fff,#fff0f5);
+  padding:clamp(25px,6vw,55px);border-radius:20px;
+  border:1px solid #f8d9e3;box-shadow:0 15px 40px #a9456510
+}
+.letter h3{color:var(--pink);font-size:27px;margin-bottom:25px}
+.letter p{font:15px/2 Arial;margin-bottom:20px}
+.signature{font-size:25px;font-style:italic;color:var(--pink);margin-top:28px}
+.memories{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;max-width:900px;margin:auto
+}
+.memory-card{padding:12px;background:white;border-radius:17px;box-shadow:0 8px 25px #b74c7015}
+.memory-photo{
+  width:100%;height:220px;object-fit:cover;display:block;
+  border-radius:11px;background:#ffe1eb
+}
+.memory-card p{padding:13px 4px 5px;font-size:15px}
+.promise-box{
+  max-width:1000px;margin:auto;padding:clamp(30px,6vw,60px);
+  background:linear-gradient(135deg,#bd5678,#e18ba5);
+  border-radius:25px;color:white;display:flex;align-items:center;
+  justify-content:space-between;gap:30px;flex-wrap:wrap
+}
+.promise-text{flex:1 1 280px}
+.promise-text h2{font-size:clamp(30px,4vw,38px);margin:15px 0}
+.promise-text p{font:15px/1.9 Arial}
+.promise-card{
+  flex:1 1 220px;max-width:300px;padding:30px 22px;
+  text-align:center;background:#fff0f5;color:var(--dark);border-radius:20px
+}
+.big-heart{font-size:45px;margin-bottom:12px}
+.promise-card p{font:14px/1.9 Arial}
+.surprise-card,.final-card{
+  max-width:700px;margin:25px auto;padding:clamp(25px,5vw,45px);
+  border-radius:22px;background:white;border:1px solid #f7d5e1;
+  box-shadow:0 10px 35px #b74c7020;text-align:center
+}
+.surprise-card h2,.final-card h2{color:var(--pink);margin:15px 0;font-size:clamp(28px,5vw,38px)}
+.surprise-card p,.final-card p{font:15px/2 Arial;margin-top:15px}
+.final-card{padding:clamp(30px,6vw,60px)}
+footer{text-align:center;padding:35px 20px;background:#ffe6ee}
+footer h3{color:var(--dark);font-size:22px;margin-bottom:12px}
+footer p{font:13px/1.8 Arial}
+.page-nav{
+  position:fixed;z-index:1000;left:50%;bottom:14px;
+  transform:translateX(-50%);display:flex;align-items:center;
+  gap:8px;padding:10px 12px;border-radius:999px;
+  background:#ffffffed;box-shadow:0 8px 28px #87364f25;
+  border:1px solid #f5c9d8;backdrop-filter:blur(10px);
+  width:max-content;max-width:96vw
+}
+.page-nav button{
+  border:0;border-radius:999px;padding:11px 15px;cursor:pointer;
+  background:linear-gradient(120deg,#e66b93,#bd416d);
+  color:white;font:13px Arial
+}
+.page-nav button:disabled{opacity:.35;cursor:not-allowed}
+.page-count{min-width:48px;text-align:center;font:12px Arial;color:var(--dark)}
+.progress{
+  position:fixed;z-index:1001;top:0;left:0;height:4px;width:0;
+  background:linear-gradient(90deg,#d95783,#f5a9c2);transition:width .3s
+}
+.floating-heart{
+  position:fixed;bottom:-40px;z-index:10;pointer-events:none;
+  animation:floatUp 6s linear forwards
+}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0}
+  15%{opacity:.9}
+  100%{transform:translateY(-110vh) rotate(35deg);opacity:0}
+}
+@media(max-width:600px){
+  .hero{padding:45px 7%;gap:30px}
+  .hero-text{text-align:center}
+  .couple-photo{height:320px}
+  section{padding:48px 6%}
+  .memories{gap:12px}
+  .memory-photo{height:145px}
+  .memory-card p{font-size:12px}
+  .page-nav{bottom:9px;gap:5px;padding:8px}
+  .page-nav button{padding:10px 11px;font-size:12px}
+  .page-count{min-width:40px;font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- HALAMAN 1: PEMBUKA -->
+<div class="page active" data-page="1">
+<header class="hero">
+  <div class="hero-text">
+    <span class="tag">♥ KHUSUS UNTUK ODET</span>
+    <h1>Happy Birthday, SIMETT! 🎂 <span style="color:#df6c91">♡</span></h1>
+    <p>
+      Hari ini adalah hari spesialmu. Semoga semua hal baik
+      selalu datang, senyummu nggak pernah hilang, dan setiap
+      langkahmu dipenuhi kebahagiaan. Semoga semua impianmu
+      satu per satu menjadi nyata.
+    </p>
+    <button class="main-button" onclick="gantiHalaman(2)">🎁 Buka Ucapan Spesial</button>
+  </div>
+
+  <div class="photo-area">
+    <div class="photo-frame">
+      <img class="couple-photo" src="foto-kita.png2 - Copy.jpeg"
+           alt="about you"
+           onerror="this.style.display='none';document.getElementById('heroFallback').style.display='flex'">
+      <div id="heroFallback" style="display:none;height:370px;align-items:center;justify-content:center;text-align:center;background:#fff0f5;color:#c74776;padding:20px">
+        🌷<br><br>Foto kalian akan tampil di sini ❤️
+      </div>
+      <div class="photo-caption">simet, my favorite person ♡</div>
+    </div>
+  </div>
+</header>
+</div>
+
+<!-- HALAMAN 2: SURAT -->
+<div class="page" data-page="2">
+<section class="letter-section">
+  <div class="section-heading">
+    <span class="tag">SURAT ULANG TAHUN</span>
+    <h2>Untuk simett di Hari Spesialmu ♡</h2>
+    <p>Ada pesan spesial yang aku siapkan buat kamu.</p>
+  </div>
+
+  <div class="letter">
+    <h3>HAPPY BIRTHDAY, SIMETT ❤️</h3>
+    <p>Untuk Simett tersayang,</p>
+    <p>Selamat ulang tahun, yaa, Simett. ❤️ Hari ini adalah hari yang spesial karena seseorang yang begitu berarti buat aku bertambah usia. Aku berharap hari ini bisa membawa banyak senyum dan kebahagiaan buat kamu.</p>
+    <p>Semoga di umur yang baru ini kamu selalu diberi kesehatan, kebahagiaan, rezeki yang lancar, dan kemudahan dalam setiap urusan. Semoga apa pun yang sedang kamu perjuangkan bisa mendapatkan hasil yang terbaik.</p>
+    <p>Aku juga berharap kamu selalu dikelilingi orang-orang yang tulus menyayangimu. Kalau suatu hari kamu merasa capek, sedih, atau dunia terasa berat, semoga kamu selalu menemukan alasan untuk kembali tersenyum. Jangan lupa kalau diri kamu itu berharga.</p>
+    <p>Terima kasih sudah hadir dalam hidupku. Terima kasih untuk setiap cerita, tawa, perhatian, dan hal-hal sederhana yang membuat hari-hariku terasa lebih berwarna. Mungkin aku nggak selalu pandai menyampaikan perasaan, tapi aku senang bisa mengenal dan menyayangimu.</p>
+    <p>Aku nggak berharap kamu selalu menjadi sempurna. Aku cuma berharap kamu bisa terus tumbuh menjadi versi terbaik dari dirimu sendiri, mengejar mimpi yang kamu inginkan, dan tetap menjadi Odet yang aku kenal. Jangan pernah meragukan kemampuan dirimu sendiri, yaa.</p>
+    <p>Semoga tahun ini membawa banyak hal baik buat kamu. Semoga lebih banyak tawa daripada air mata, lebih banyak ketenangan daripada kekhawatiran, dan lebih banyak alasan untuk bersyukur. Semoga semua doa baik yang kamu simpan perlahan-lahan menemukan jalannya.</p>
+    <p>Di hari ulang tahunmu ini, aku cuma mau kamu tahu kalau kamu pantas mendapatkan banyak kebahagiaan. Teruslah tersenyum, teruslah bermimpi, dan jangan lupa menikmati setiap proses dalam hidupmu.</p>
+    <div class="signature">Happy Birthday, Simett! ♡</div>
+    <p style="text-align:right;margin-top:20px">Dari seseorang yang selalu ingin melihatmu bahagia 🌷❤️</p>
+  </div>
+</section>
+</div>
+
+<!-- HALAMAN 3: GALERI FOTO -->
+<div class="page" data-page="3">
+<section>
+  <div class="section-heading">
+    <span class="tag">MOMEN SPESIAL</span>
+    <h2>ABOUT YOU ♡</h2>
+    <p>Beberapa foto, banyak cerita,semoga selalu punya tempat istimewa.</p>
+  </div>
+
+  <div class="memories">
+    <div class="memory-card">
+      <img class="memory-photo" src="foto-kita.png2 - Copy.jpeg" alt="you are so beautiful girl">
+      <p>♡ cute</p>
+    </div>
+    <div class="memory-card">
+      <img class="memory-photo" src="foto-kita-png1 - Copy.jpeg" alt="my love">
+      <p>♡ Kamu dan senyummu</p>
+    </div>
+    <div class="memory-card">
+      <img class="memory-photo" src="foto-kita-png - Copy.jpeg" alt="about you">
+      <p>♡ my kiamatku</p>
+    </div>
+    <div class="memory-card">
+      <img class="memory-photo" src="foto-kita-blur.jpeg" alt="cute">
+      <p>♡ My favorite person</p>
+    </div>
+  </div>
+
+  <p style="text-align:center;font:13px Arial;margin-top:20px;color:#b77b91">
+    Semoga masih banyak momen indah yang bisa kita abadikan bersama. 💗
+  </p>
+</section>
+</div>
+
+<!-- HALAMAN 4: DOA -->
+<div class="page" data-page="4">
+<section>
+  <div class="promise-box">
+    <div class="promise-text">
+      <span class="tag">DOA UNTUK SIMETT</span>
+      <h2>Semoga Bahagia Selalu ♥</h2>
+      <p>Semoga langkahmu selalu dimudahkan, hatimu selalu dikuatkan, dan semua impianmu perlahan menjadi kenyataan. Semoga kamu selalu punya alasan untuk tersenyum, bahkan pada hari-hari yang terasa sulit.</p>
+      <p style="margin-top:18px;font-style:italic">
+        Tetap jadi Simett yang hebat, yaa. Dunia masih punya banyak hal indah untuk kamu temukan. ♡
+      </p>
+    </div>
+
+    <div class="promise-card">
+      <div class="big-heart">🎂</div>
+      <p>Hari ini adalah harimu. Nikmati setiap detiknya, tersenyumlah, dan jangan lupa bahagia.</p>
+      <p style="margin-top:15px;font-size:23px">— ♥ —</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- HALAMAN 5: KEJUTAN -->
+<div class="page" data-page="5">
+<section>
+  <div class="section-heading">
+    <span class="tag">SATU LAGI, Simett 🎁</span>
+    <h2>Ada Pesan Terakhir 💌</h2>
+    <p>Ini pesan kecil yang ingin aku kasih buat kamu.</p>
+  </div>
+
+  <div class="surprise-card">
+    <div style="font-size:45px">💗🎂💗</div>
+    <h2>Untuk  simett yang Spesial ❤️</h2>
+    <p>Selamat bertambah usia, orang baik. Semoga kamu selalu punya keberanian untuk mengejar hal-hal yang kamu impikan dan kekuatan untuk melewati hal-hal yang nggak mudah.</p>
+    <p>Kalau nanti ada hari yang membuatmu lelah, ingatlah bahwa kamu sudah melewati banyak hal sampai bisa berada di titik ini. Banggalah pada dirimu sendiri, sekecil apa pun langkah yang berhasil kamu ambil.</p>
+    <p>Aku berharap kamu mendapatkan banyak kebahagiaan, cinta yang tulus, pertemanan yang baik, dan pengalaman yang membuatmu semakin dewasa. Jangan lupa jaga diri, jaga kesehatan, dan beri waktu untuk dirimu beristirahat.</p>
+    <p style="color:#d95783">Sekali lagi, happy birthday, Odet! Semoga hari ini menjadi awal dari banyak cerita indah yang menunggumu di depan. 🎂🌷❤️</p>
+    <div class="signature">With love, always ♡</div>
+  </div>
+</section>
+</div>
+
+<!-- HALAMAN 6: PENUTUP -->
+<div class="page" data-page="6">
+<section>
+  <div class="final-card">
+    <div style="font-size:55px">🌷💖🎂</div>
+    <h2>Happy Birthday, simett!</h2>
+    <p>Semoga hari ini menjadi salah satu kenangan manis yang bisa kamu ingat dengan senyum.</p>
+    <p>Terus tumbuh, terus bersinar, dan jangan pernah lupa bahwa kamu layak mendapatkan hal-hal baik dalam hidup. Semoga kebahagiaan selalu menemukan jalan pulang kepadamu.</p>
+    <p style="color:#d95783;font-size:18px">Hari ini tentang kamu, Odet. Jadi, bahagialah sebanyak-banyaknya. ♡</p>
+    <div class="signature">Made with love, khusus untukmu ❤️</div>
+    <button class="main-button" onclick="tampilkanHalaman(1)" style="margin-top:25px">↺ Lihat Lagi dari Awal</button>
+  </div>
+</section>
+
+<footer>
+  <h3>Selamat Ulang Tahun, simett! ❤️</h3>
+  <p>Semoga harimu indah, penuh tawa, dan dikelilingi orang-orang yang menyayangimu.</p>
+  <p style="margin-top:15px">Made with love, khusus untuk Odet ♡</p>
+</footer>
+</div>
+
+<!-- TOMBOL PINDAH HALAMAN -->
+<nav class="page-nav">
+  <button id="prevPage" onclick="gantiHalaman(-1)" disabled>← Kembali</button>
+  <span class="page-count" id="pageCount">1 / 6</span>
+  <button id="nextPage" onclick="gantiHalaman(1)">Lanjut →</button>
+</nav>
+
+<script>
+let halamanAktif = 1;
+const totalHalaman = 6;
+
+function tampilkanHalaman(n) {
+  halamanAktif = Math.max(1, Math.min(totalHalaman, n));
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.toggle(
+      "active",
+      Number(page.dataset.page) === halamanAktif
+    );
+  });
+
+  document.getElementById("prevPage").disabled = halamanAktif === 1;
+  document.getElementById("nextPage").disabled = halamanAktif === totalHalaman;
+  document.getElementById("pageCount").textContent =
+    halamanAktif + " / " + totalHalaman;
+  document.getElementById("progress").style.width =
+    (halamanAktif / totalHalaman * 100) + "%";
+
+  document.getElementById("nextPage").textContent =
+    halamanAktif === totalHalaman ? "Selesai ♡" : "Lanjut →";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function gantiHalaman(arah) {
+  tampilkanHalaman(halamanAktif + arah);
+}
+
+function buatHati() {
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
+
+  const pilihan = ["❤️","💕","💗","💖","🌷","♡","🎂"];
+  heart.textContent = pilihan[Math.floor(Math.random() * pilihan.length)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(buatHati, 700);
+</script>
+
+</body>
+</html>
